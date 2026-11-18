@@ -151,12 +151,12 @@
             {
                 normal.normalize();
 
-                // Push the spheres apart so they don't stay stuck inside each other
+                // push the spheres apart so they don't stay stuck inside each other
                 var overlap = minDistance - distance;
                 a.sphere.position.addScaledVector(normal, -overlap / 2);
                 b.sphere.position.addScaledVector(normal, overlap / 2);
 
-                // How fast the spheres are moving towards each other
+                // how fast the spheres are moving towards each other
                 var velA = new THREE.Vector3(a.speedX, a.speedY, a.speedZ);
                 var velB = new THREE.Vector3(b.speedX, b.speedY, b.speedZ);
                 var approachSpeed = new THREE.Vector3().subVectors(velA, velB).dot(normal);
@@ -164,7 +164,7 @@
                 // Only bounce them if they are moving towards each other
                 if (approachSpeed > 0)
                 {
-                    // Spheres swap their speed along the collision line
+                    // Spheres swap their speed when they collide
                     a.speedX -= approachSpeed * normal.x;
                     a.speedY -= approachSpeed * normal.y;
                     a.speedZ -= approachSpeed * normal.z;
