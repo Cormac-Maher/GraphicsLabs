@@ -9,10 +9,10 @@ imgGray = cv2.cvtColor(imgOrig, cv2.COLOR_BGR2GRAY)
 #cv2.imshow('Grayscale', imgGray)
 #cv2.waitKey(0)  
 #cv2.destroyAllWindows()
-nrows = 4
+nrows = 5
 ncols = 3
 
-plt.subplot(nrows, ncols,1),plt.imshow(imgOrig, cmap = 'gray') 
+plt.subplot(nrows, ncols,1),plt.imshow(imgOrig, cmap = 'gray')         # 
 plt.title('Original'), plt.xticks([]), plt.yticks([]) 
 plt.subplot(nrows, ncols,2),plt.imshow(imgGray, cmap = 'gray') 
 plt.title('GrayScale'), plt.xticks([]), plt.yticks([]) 
@@ -36,9 +36,9 @@ plt.title('Sobel X'), plt.xticks([]), plt.yticks([])
 plt.subplot(nrows, ncols,6),plt.imshow(sobelVertical, cmap = 'gray') 
 plt.title('Sobel Y'), plt.xticks([]), plt.yticks([])
 
-sobelCombined2 = cv2.Sobel(sobelHorizontal,cv2.CV_64F,0,1,ksize=5)  # combined image
-plt.subplot(nrows, ncols,7),plt.imshow(sobelVertical, cmap = 'gray') 
-plt.title('Combined'), plt.xticks([]), plt.yticks([])
+sobelSum = np.abs(sobelHorizontal) + np.abs(sobelVertical)               ## Combined sobel image
+plt.subplot(nrows, ncols,7),plt.imshow(sobelSum, cmap = 'gray') 
+plt.title('Sobel Sum'), plt.xticks([]), plt.yticks([])
 
 # canny edge image
 cannyThreshold = 100
@@ -47,12 +47,21 @@ canny = cv2.Canny(imgGray,cannyThreshold,cannyParam2)
 plt.subplot(nrows, ncols,8),plt.imshow(canny, cmap = 'gray') 
 plt.title('Canny Edge Image'), plt.xticks([]), plt.yticks([])
 
-vertical = 1
-horizontal = 1
-for y in range(vertical):
-   for x in range(horizontal):
-      tempSobelHorizontal = cv2.Sobel(imgGray,cv2.CV_64F,horizontal,vertical,ksize=5)  # x dir 
-      sobelCombined2 = cv2.Sobel(tempSobelHorizontal,cv2.CV_64F,horizontal,vertical,ksize=5)  # combined image
+
+rows, cols = sobelSum.shape
+maxValue = sobelSum.max()
+thresholds = [0.05 * maxValue, 0.15 * maxValue, 0.30 * maxValue]   # low, medium, high
+
+plotNumber = 9
+for threshold in thresholds:
+   imgThresh = np.zeros((rows, cols))          # starts as all 0
+   for r in range(rows):
+      for c in range(cols):
+         if sobelSum[r, c] > threshold:        # above the threshold (1)
+            imgThresh[r, c] = 1                # (below stays 0)
+   plt.subplot(nrows, ncols, plotNumber),plt.imshow(imgThresh, cmap = 'gray') 
+   plt.title('Threshold ' + str(int(threshold))), plt.xticks([]), plt.yticks([])
+   plotNumber = plotNumber + 1
 
 
 
