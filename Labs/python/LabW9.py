@@ -40,15 +40,15 @@ sobelSum = np.abs(sobelHorizontal) + np.abs(sobelVertical)               ## Comb
 plt.subplot(nrows, ncols,7),plt.imshow(sobelSum, cmap = 'gray') 
 plt.title('Sobel Sum'), plt.xticks([]), plt.yticks([])
 
-# canny edge image
+
 cannyThreshold = 100
 cannyParam2 = 300 
 canny = cv2.Canny(imgGray,cannyThreshold,cannyParam2)
-plt.subplot(nrows, ncols,8),plt.imshow(canny, cmap = 'gray') 
+plt.subplot(nrows, ncols,8),plt.imshow(canny, cmap = 'gray')          # canny edge image
 plt.title('Canny Edge Image'), plt.xticks([]), plt.yticks([])
 
 
-# Advances Ex 1
+                                          # Advanced Ex 1
 rows, cols = sobelSum.shape
 maxValue = sobelSum.max()
 thresholds = [0.05 * maxValue, 0.15 * maxValue, 0.30 * maxValue]   # low, medium, high
@@ -64,7 +64,7 @@ for threshold in thresholds:
    plt.title('Threshold ' + str(int(threshold))), plt.xticks([]), plt.yticks([])
    plotNumber = plotNumber + 1
 
-# Advances Ex 2
+                                                # Advances Ex 2
 
 imgFloat = imgGray.astype(np.float64)           # avoids uint8 wrap around when subtracting
 imgEdges = np.zeros((rows, cols))
