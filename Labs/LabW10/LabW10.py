@@ -38,7 +38,19 @@ for i in corners:
     x, y = i.ravel()
     cv2.circle(imgShiTomasi, (x, y), 10, (0, 0, 255), -1)   # (B, G, R) = red
 
+# Ex 9
 plt.subplot(nrows, ncols,3),plt.imshow(cv2.cvtColor(imgShiTomasi, cv2.COLOR_BGR2RGB)) 
 plt.title('Shi-Tomasi, maxCorners=%d' % maxCorners), plt.xticks([]), plt.yticks([])
+
+# Ex 10
+orb = cv2.ORB_create()                 # initiate ORB detector
+kp = orb.detect(imgGray, None)         # find the keypoints with ORB
+kp, des = orb.compute(imgGray, kp)     # compute the descriptors with ORB
+
+# Ex 11
+imgORB = cv2.drawKeypoints(imgOrig, kp, None, color=(0, 255, 0), flags=0)   # green keypoints
+
+plt.subplot(nrows, ncols,4),plt.imshow(cv2.cvtColor(imgORB, cv2.COLOR_BGR2RGB)) 
+plt.title('ORB Keypoints'), plt.xticks([]), plt.yticks([])
 
 plt.show()
