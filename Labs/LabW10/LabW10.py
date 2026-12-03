@@ -111,4 +111,37 @@ for r in model("traffic.mp4", stream=True):
 
 cv2.destroyAllWindows()
 
+cap = cv2.VideoCapture("traffic.mp4")
+
+# Ex 2: only detect one class. COCO ids: 2=car, 3=motorcycle, 5=bus, 7=truck
+TARGET_CLASSES = [2]            # cars only; use [2, 3, 5, 7] for all vehicles
+
+unique_ids = set()              # Ex 3
+
+while cap.isOpened():
+    success, frame = cap.read()
+    if not success:
+        break
+
+    results = model.track(frame, persist=True, tracker="bytetrack.yaml",
+                          classes=TARGET_CLASSES)
+    result = results[0]
+
+    # IDs only exist once the tracker has assigned them
+    if result.boxes is not None and result.boxes.is_track:
+        track_ids = result.boxes.id.int().cpu().tolist()
+        unique_ids.update(track_ids)
+
+    annotated = result.plot()   # boxes now show the track ID too
+    cv2.putText(annotated, f"Unique cars: {len(unique_ids)}", (20, 40),
+                cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
+    cv2.imshow("YOLO tracking", annotated)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+print("Total unique objects tracked:", len(unique_ids))
+
 plt.show()
